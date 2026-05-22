@@ -1,16 +1,32 @@
 // import 'package:device_preview/device_preview.';
 // import 'package:flutter/foundation.dart';
+
+import 'dart:developer';
+
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
+import 'package:slicing_praktikum/pages/ambil_gambar_screen.dart';
+// import 'package:flutter/scheduler.dart';
 // import 'package:praktikum4/pages/home_page.dart';
 import 'package:slicing_praktikum/pages/home_page.dart';
+import 'package:slicing_praktikum/pages/main_camera.dart';
+// import 'package:slicing_praktikum/pages/product_page.dart';
 
-void main() {
-  runApp(const MyApp());
+List<CameraDescription> cameras = [];
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    cameras = await availableCameras();
+  } catch (e) {
+    log("erorr : $e");
+  }
+  runApp(MyApp(cameras: cameras));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final List<CameraDescription> cameras;
+  MyApp({super.key, required this.cameras});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +36,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo  Home Page'),
+      home: AmbilGambarScreen() 
+      // MainCamera(cameras: cameras),
     );
   }
 }
