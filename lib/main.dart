@@ -10,6 +10,7 @@ import 'package:slicing_praktikum/pages/ambil_gambar_screen.dart';
 // import 'package:praktikum4/pages/home_page.dart';
 import 'package:slicing_praktikum/pages/home_page.dart';
 import 'package:slicing_praktikum/pages/main_camera.dart';
+import 'package:slicing_praktikum/pages/map_screen.dart';
 // import 'package:slicing_praktikum/pages/product_page.dart';
 
 List<CameraDescription> cameras = [];
@@ -36,7 +37,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: AmbilGambarScreen() 
+      home: MapScreen(),
       // MainCamera(cameras: cameras),
     );
   }

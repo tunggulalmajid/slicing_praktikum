@@ -30,7 +30,7 @@ class _AmbilGambarScreenState extends State<AmbilGambarScreen> {
         child: Column(
           children: [
             gambar != null
-                ? Image.file(gambar!, height: 200, width: 200)
+                ? Image.file(gambar!, height: 500, width: 500)
                 : Text("Foto Gaada"),
             SizedBox(height: 20),
             Row(
